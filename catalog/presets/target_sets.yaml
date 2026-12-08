@@ -1,0 +1,101 @@
+target_sets:
+  hier_s_awgs_w_fried_i_ipaq_pf:
+    description: 'Hierarchical PF target: S=AWGS, W=Fried, I=IPAQ-derived Fried inactivity,
+      PF=computed OR label.'
+    type: hierarchical
+    continuous:
+      speed_pws_mps:
+        path: data/gold/factors/continuous.parquet
+        column: speed_pws_mps
+        description: Preferred Walking Speed (m/s)
+      grip_kg:
+        path: data/gold/factors/continuous.parquet
+        column: grip_kg
+        description: Handgrip Strength (kg)
+      mets_week:
+        path: data/gold/factors/continuous.parquet
+        column: mets_week
+        description: Physical Activity (METs/week)
+    middle_labels:
+      S:
+        path: data/gold/factors/middle_label/provided/awgs_slowness.parquet
+        column: slowness_awgs_0_no_1_yes_10_m_per_sec
+        description: Slowness (AWGS, provided)
+      W:
+        path: data/gold/factors/middle_label/provided/fried_weakness.parquet
+        column: weakness_fried_0_no_1_yes
+        description: Weakness (Fried, provided)
+      I:
+        path: data/gold/factors/middle_label/provided/fried_inactivity.parquet
+        column: physical_inactivity_0_no_1_yes
+        description: Inactivity (IPAQ-derived Fried criterion, provided)
+    final_label:
+      enabled: true
+      path: data/gold/final_label/computed/s_awgs_w_fried_i_fried.parquet
+      column: label_pf__s_awgs_w_fried_i_fried__or__bin
+      description: Physical Frailty diagnosis computed from AWGS slowness, Fried weakness,
+        and IPAQ-derived inactivity.
+      fallback:
+        enabled: false
+        rule: OR
+        min_on: 1
+        inputs:
+          - S
+          - W
+          - I
+  direct_s_awgs_w_fried_i_ipaq_pf:
+    description: Direct PF target using the same computed AWGS/Fried/IPAQ branch as
+      the hierarchical target.
+    type: direct
+    continuous: {}
+    middle_labels: {}
+    final_label:
+      enabled: true
+      path: data/gold/final_label/computed/s_awgs_w_fried_i_fried.parquet
+      column: label_pf__s_awgs_w_fried_i_fried__or__bin
+      description: Physical Frailty diagnosis computed from AWGS slowness, Fried weakness,
+        and IPAQ-derived inactivity.
+      fallback:
+        enabled: false
+  hier_paper:
+    description: 'hierarchical: Slowness = AWGS, Weakness/Inactivity = Fried'
+    type: hierarchical
+    continuous:
+      speed_pws_mps:
+        path: data/gold/factors/continuous.parquet
+        column: speed_pws_mps
+        description: Preferred Walking Speed (m/s)
+      grip_kg:
+        path: data/gold/factors/continuous.parquet
+        column: grip_kg
+        description: Handgrip Strength (kg)
+      mets_week:
+        path: data/gold/factors/continuous.parquet
+        column: mets_week
+        description: Physical Activity (METs/week)
+    middle_labels:
+      S:
+        path: data/gold/factors/middle_label/provided/awgs_slowness.parquet
+        column: slowness_awgs_0_no_1_yes_10_m_per_sec
+        description: Slowness (AWGS, provided)
+      W:
+        path: data/gold/factors/middle_label/provided/fried_weakness.parquet
+        column: weakness_fried_0_no_1_yes
+        description: Weakness (Fried, provided)
+      I:
+        path: data/gold/factors/middle_label/provided/fried_inactivity.parquet
+        column: physical_inactivity_0_no_1_yes
+        description: Inactivity (Fried, provided)
+    final_label:
+      enabled: true
+      path: data/gold/final_label/computed/s_awgs_w_fried_i_fried.parquet
+      column: label_pf__s_awgs_w_fried_i_fried__or__bin
+      description: Physical Frailty Diagnosis (s_awgs_w_fried_i_fried, computed)
+      fallback:
+        enabled: false
+        rule: OR
+        min_on: 1
+        inputs:
+          - S
+          - W
+          - I

@@ -1,0 +1,55 @@
+# Manual experiment example.
+# Shows how to list experiments explicitly and override part of the resolved config.
+
+presets:
+  files:
+    - catalog/presets/feature_sets.yaml
+    - catalog/presets/target_sets.yaml
+    - catalog/presets/model_sets.yaml
+
+suite:
+  name: example_manual_overrides
+  mode: manual
+  seed: 2025
+  fail_fast: true
+
+  base_experiment:
+    id:
+      key: "no"
+    split:
+      train_size: 0.7
+      val_size: 0.15
+      test_size: 0.15
+      stratify: true
+      cv_folds: 5
+      random_state: 2025
+    advanced:
+      ablation:
+        enabled: false
+    diagnostics:
+      profile: none
+
+  manual_experiments:
+    - name: direct_pf_with_inline_feature_override
+      feature_set: rev_k51_no_tug
+      target_set: direct_s_awgs_w_fried_i_ipaq_pf
+      model_set: direct_xgboost_oof
+      overrides:
+        data:
+          features:
+            sources:
+              - path: data/gold/measures/demographics.parquet
+              - path: data/gold/measures/gait.parquet
+              - path: data/gold/measures/physfunc.parquet
+            whitelist:
+              - gender_1_m_2_f
+              - body_mass_index
+              - tug_min_s
+              - 6mwt
+              - gait_pws_average_double_support
+              - armcurl_max
+
+    - name: hierarchical_pf_preset_only
+      feature_set: rev_k10_no_tug
+      target_set: hier_s_awgs_w_fried_i_ipaq_pf
+      model_set: paper_hier_xgboost_oof

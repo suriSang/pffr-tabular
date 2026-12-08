@@ -1,0 +1,12 @@
+# Runtime dependencies for external users.
+# Loose lower bounds match the verified working environment;
+# upper bounds prevent breakage on the next major release.
+# For the verified package versions, see requirements-lock.txt.
+
+numpy>=2.4,<3.0
+pandas>=3.0,<4.0
+pyarrow>=21.0,<25.0
+scikit-learn>=1.8,<2.0
+xgboost>=3.0,<4.0
+shap>=0.50,<0.52
+PyYAML>=6.0,<7.0

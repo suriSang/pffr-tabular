@@ -1,0 +1,30 @@
+# Participant data and experiment artifacts
+/data/*
+!/data/README.md
+/experiments/
+/diagnose/
+/run_outputs/
+/outputs/
+/results/
+/.cache/
+/verification/
+*.parquet
+*.csv
+*.tsv
+*.xlsx
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.joblib
+*.ubj
+*.log
+
+# Runtime and build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+dist/
+*.egg-info/

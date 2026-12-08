@@ -1,0 +1,48 @@
+presets:
+  files:
+    - catalog/presets/feature_sets.yaml
+    - catalog/presets/target_sets.yaml
+    - catalog/presets/model_sets.yaml
+suite:
+  name: paper_k10_final
+  mode: axes_groups
+  seed: 2025
+  fail_fast: false
+  base_experiment:
+    id:
+      key: 'no'
+    split:
+      train_size: 0.7
+      val_size: 0.15
+      test_size: 0.15
+      stratify: true
+      cv_folds: 5
+      random_state: 2025
+    advanced:
+      ablation:
+        enabled: false
+    diagnostics:
+      profile: custom
+      modules:
+        threshold_analysis:
+          enabled: true
+          thresholds: auto
+          auto_grid:
+            min: 0.0
+            max: 1.0
+            step: 0.01
+          default_threshold: 0.5
+          metric_for_optimal: balanced_accuracy
+          beta: 2.0
+          target_sensitivity: 0.9
+          high_sensitivity_tiebreaker: balanced_accuracy
+          require_oof: true
+  axes_groups:
+    - name: hpf
+      axes:
+        feature_set:
+          - rev_k10_no_tug
+        target_set:
+          - hier_paper
+        model_set:
+          - hier_xgboof3_hybrid

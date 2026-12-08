@@ -1,0 +1,106 @@
+presets:
+  files:
+    - catalog/presets/feature_sets.yaml
+    - catalog/presets/target_sets.yaml
+    - catalog/presets/model_sets.yaml
+suite:
+  name: paper_direct_k51_backward
+  mode: axes_groups
+  seed: 2025
+  fail_fast: false
+  base_experiment:
+    id:
+      key: 'no'
+    split:
+      train_size: 0.7
+      val_size: 0.15
+      test_size: 0.15
+      stratify: true
+      cv_folds: 5
+      random_state: 2025
+    advanced:
+      ablation:
+        enabled: true
+        mode: backward
+        backward:
+          candidates:
+            - 6mwt
+            - armcurl_max
+            - sitreach_r
+            - five_times_sit_to_stand
+            - balance_ols
+            - gait_sws_stance_phase_coefficient_of_variation
+            - gait_pws_average_double_support
+            - floor_transfer_time
+            - gait_pws_average_stance_phase
+            - age
+            - gait_sws_average_stance_phase_percent
+            - quality_of_life
+            - gait_pws_stance_phase_coefficient_of_variation
+            - gait_pws_double_support_coefficient_of_variation
+            - gait_fws_average_stance_phase
+            - gait_sws_double_support_coefficient_of_variation
+            - gait_sws_average_double_support_percent
+            - backscratch_l
+            - gait_fws_double_support_coefficient_of_variation
+            - gait_fws_stance_phase_coefficient_of_variation
+            - sitreach_l
+            - gait_pws_stride_length_coefficient_of_variation
+            - gait_fws_stride_length_coefficient_of_variation
+            - cognitive
+            - gait_sws_stride_length_coefficient_of_variation
+            - backscratch_r
+            - waist_to_hip_ratio_whr
+            - gait_fws_average_double_support
+            - total_number_of_comorbidities
+            - hyperlipidemia
+            - fear_of_falling
+            - stress
+            - sleep
+            - low_back_pain
+            - highest_education_level
+            - osteoporosis
+            - hypertension
+            - knee_joint_pain
+            - history_of_falls_0_no_1_yes
+            - diabetes_mellitus
+            - cerebrovascular_disease
+            - number_of_falls
+            - cardiovascular_diseaseanginamyocardial_infarction
+            - gait_fws_stride_time_coefficient_of_variation
+            - hip_joint_pain
+            - gait_sws_stride_time_coefficient_of_variation
+            - gastrointestinal_disease
+            - gait_pws_stride_time_coefficient_of_variation
+            - glaucomacataract
+            - liver_disease
+            - respiratory_disease
+          always_keep:
+            - gender_1_m_2_f
+            - body_mass_index
+          min_size: 1
+          selection_split:
+            enabled: true
+            seeds:
+              - 20
+              - 21
+              - 22
+              - 23
+              - 24
+              - 25
+              - 26
+              - 27
+              - 28
+              - 29
+            val_ratio: 0.15
+    diagnostics:
+      profile: none
+  axes_groups:
+    - name: hpf
+      axes:
+        feature_set:
+          - rev_k51_no_tug
+        target_set:
+          - hier_paper
+        model_set:
+          - pf_direct_xgboof_q2

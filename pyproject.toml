@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pf-tabular"
+version = "0.2.0"
+description = "Public post-ETL experiment pipeline for tabular physical frailty modeling."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.4,<3.0",
+  "pandas>=3.0,<4.0",
+  "pyarrow>=21.0,<25.0",
+  "scikit-learn>=1.8,<2.0",
+  "xgboost>=3.0,<4.0",
+  "shap>=0.50,<0.52",
+  "PyYAML>=6.0,<7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+namespaces = true

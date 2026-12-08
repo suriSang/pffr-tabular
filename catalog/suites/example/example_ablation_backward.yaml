@@ -1,0 +1,59 @@
+# Backward elimination example.
+# Candidate order matters: variants remove columns from the end of the list.
+
+presets:
+  files:
+    - catalog/presets/feature_sets.yaml
+    - catalog/presets/target_sets.yaml
+    - catalog/presets/model_sets.yaml
+
+suite:
+  name: example_ablation_backward
+  mode: axes_groups
+  seed: 2025
+  fail_fast: true
+
+  base_experiment:
+    id:
+      key: "no"
+    split:
+      train_size: 0.7
+      val_size: 0.15
+      test_size: 0.15
+      stratify: true
+      cv_folds: 5
+      random_state: 2025
+    advanced:
+      ablation:
+        enabled: true
+        mode: backward
+        backward:
+          candidates:
+            - tug_min_s
+            - 6mwt
+            - gait_pws_average_double_support
+            - armcurl_max
+            - sitreach_r
+            - floor_transfer_time
+            - gait_pws_stance_phase_coefficient_of_variation
+            - balance_ols
+          always_keep:
+            - gender_1_m_2_f
+            - body_mass_index
+          min_size: 5
+          selection_split:
+            enabled: true
+            seeds: [20, 21]
+            val_ratio: 0.15
+    diagnostics:
+      profile: none
+
+  axes_groups:
+    - name: hierarchical_pf
+      axes:
+        feature_set:
+          - rev_k51_no_tug
+        target_set:
+          - hier_s_awgs_w_fried_i_ipaq_pf
+        model_set:
+          - paper_hier_xgboost_oof

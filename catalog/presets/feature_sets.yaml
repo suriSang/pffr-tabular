@@ -1,0 +1,158 @@
+feature_sets:
+  all_features:
+    description: All processed feature domains, with direct frailty-criterion variables
+      and highly collinear gait length/time measures excluded.
+    join: outer
+    sources:
+      - path: data/gold/measures/aggregated.parquet
+      - path: data/gold/measures/demographics.parquet
+      - path: data/gold/measures/gait.parquet
+      - path: data/gold/measures/physfunc.parquet
+      - path: data/gold/measures/history.parquet
+      - path: data/gold/measures/questionnaires.parquet
+    blacklist:
+      - speed_pws_mps
+      - grip_kg
+      - ipaqcategory
+      - gait_sws_gait_speed
+      - gait_pws_gait_speed
+      - gait_fws_gait_speed
+      - mets_week
+      - gait_sws_average_stride_length
+      - gait_sws_average_stride_time_s
+      - gait_pws_average_stride_length
+      - gait_pws_average_stride_time
+      - gait_fws_average_stride_length
+      - gait_fws_average_stride_time
+    whitelist: []
+  rev_k51_no_tug:
+    description: 'V4 full set: 51 candidate predictors plus sex and BMI.'
+    join: outer
+    sources: &id001
+      - path: data/gold/measures/demographics.parquet
+      - path: data/gold/measures/gait.parquet
+      - path: data/gold/measures/physfunc.parquet
+      - path: data/gold/measures/history.parquet
+      - path: data/gold/measures/questionnaires.parquet
+    whitelist:
+      - age
+      - body_mass_index
+      - highest_education_level
+      - waist_to_hip_ratio_whr
+      - history_of_falls_0_no_1_yes
+      - number_of_falls
+      - fear_of_falling
+      - cerebrovascular_disease
+      - hypertension
+      - hyperlipidemia
+      - diabetes_mellitus
+      - gastrointestinal_disease
+      - cardiovascular_diseaseanginamyocardial_infarction
+      - liver_disease
+      - respiratory_disease
+      - glaucomacataract
+      - osteoporosis
+      - low_back_pain
+      - knee_joint_pain
+      - hip_joint_pain
+      - total_number_of_comorbidities
+      - cognitive
+      - sleep
+      - stress
+      - quality_of_life
+      - gait_sws_average_double_support_percent
+      - gait_sws_average_stance_phase_percent
+      - gait_sws_stride_length_coefficient_of_variation
+      - gait_sws_stride_time_coefficient_of_variation
+      - gait_sws_double_support_coefficient_of_variation
+      - gait_sws_stance_phase_coefficient_of_variation
+      - gait_pws_average_double_support
+      - gait_pws_average_stance_phase
+      - gait_pws_stride_length_coefficient_of_variation
+      - gait_pws_stride_time_coefficient_of_variation
+      - gait_pws_double_support_coefficient_of_variation
+      - gait_pws_stance_phase_coefficient_of_variation
+      - gait_fws_average_double_support
+      - gait_fws_average_stance_phase
+      - gait_fws_stride_length_coefficient_of_variation
+      - gait_fws_stride_time_coefficient_of_variation
+      - gait_fws_double_support_coefficient_of_variation
+      - gait_fws_stance_phase_coefficient_of_variation
+      - armcurl_max
+      - sitreach_l
+      - sitreach_r
+      - backscratch_l
+      - backscratch_r
+      - balance_ols
+      - 6mwt
+      - five_times_sit_to_stand
+      - floor_transfer_time
+      - gender_1_m_2_f
+    blacklist: &id002 []
+  rev_k12_no_tug:
+    description: 'V4 reduced set: 12 selected predictors plus sex and BMI.'
+    join: outer
+    sources:
+      - path: data/gold/measures/demographics.parquet
+      - path: data/gold/measures/gait.parquet
+      - path: data/gold/measures/physfunc.parquet
+      - path: data/gold/measures/history.parquet
+      - path: data/gold/measures/questionnaires.parquet
+    whitelist:
+      - 6mwt
+      - gait_pws_average_double_support
+      - armcurl_max
+      - sitreach_r
+      - floor_transfer_time
+      - five_times_sit_to_stand
+      - gait_pws_stance_phase_coefficient_of_variation
+      - balance_ols
+      - quality_of_life
+      - gait_pws_average_stance_phase
+      - gait_sws_stance_phase_coefficient_of_variation
+      - backscratch_l
+      - gender_1_m_2_f
+      - body_mass_index
+    blacklist: []
+  rev_k10_no_tug:
+    description: 'V4 final hierarchical set: 10 selected predictors plus sex and BMI.'
+    join: outer
+    sources:
+      - path: data/gold/measures/demographics.parquet
+      - path: data/gold/measures/gait.parquet
+      - path: data/gold/measures/physfunc.parquet
+      - path: data/gold/measures/history.parquet
+      - path: data/gold/measures/questionnaires.parquet
+    whitelist:
+      - 6mwt
+      - gait_pws_average_double_support
+      - armcurl_max
+      - sitreach_r
+      - five_times_sit_to_stand
+      - gait_pws_stance_phase_coefficient_of_variation
+      - balance_ols
+      - quality_of_life
+      - gait_sws_stance_phase_coefficient_of_variation
+      - backscratch_l
+      - gender_1_m_2_f
+      - body_mass_index
+    blacklist: []
+  rev_direct_k10_no_tug:
+    description: Ten features and two prespecified covariates for the direct comparison
+      (experiment 4041).
+    join: outer
+    sources: *id001
+    whitelist:
+      - age
+      - body_mass_index
+      - quality_of_life
+      - gait_sws_average_stance_phase_percent
+      - gait_sws_stance_phase_coefficient_of_variation
+      - gait_pws_average_double_support
+      - gait_pws_average_stance_phase
+      - armcurl_max
+      - sitreach_r
+      - 6mwt
+      - five_times_sit_to_stand
+      - gender_1_m_2_f
+    blacklist: *id002

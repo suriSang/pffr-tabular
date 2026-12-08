@@ -1,0 +1,72 @@
+presets:
+  files:
+    - catalog/presets/feature_sets.yaml
+    - catalog/presets/target_sets.yaml
+    - catalog/presets/model_sets.yaml
+suite:
+  name: paper_direct_k12_exhaustive
+  mode: axes_groups
+  seed: 2025
+  fail_fast: false
+  base_experiment:
+    id:
+      key: 'no'
+    split:
+      train_size: 0.7
+      val_size: 0.15
+      test_size: 0.15
+      stratify: true
+      cv_folds: 5
+      random_state: 2025
+    advanced:
+      ablation:
+        enabled: true
+        mode: powerset
+        powerset:
+          candidates:
+            - 6mwt
+            - armcurl_max
+            - sitreach_r
+            - five_times_sit_to_stand
+            - balance_ols
+            - gait_sws_stance_phase_coefficient_of_variation
+            - gait_pws_average_double_support
+            - floor_transfer_time
+            - gait_pws_average_stance_phase
+            - age
+            - gait_sws_average_stance_phase_percent
+            - quality_of_life
+          always_keep:
+            - gender_1_m_2_f
+            - body_mass_index
+          treat_as: keep
+          min_size: 1
+          max_size: 12
+          warn_threshold: 5000
+          hard_limit: 10000
+          confirm_once: true
+          selection_split:
+            enabled: true
+            seeds:
+              - 20
+              - 21
+              - 22
+              - 23
+              - 24
+              - 25
+              - 26
+              - 27
+              - 28
+              - 29
+            val_ratio: 0.15
+    diagnostics:
+      profile: none
+  axes_groups:
+    - name: hpf
+      axes:
+        feature_set:
+          - rev_k51_no_tug
+        target_set:
+          - hier_paper
+        model_set:
+          - pf_direct_xgboof_q2

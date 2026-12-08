@@ -1,0 +1,10 @@
+# Package versions used to verify this public code release.
+# The archived V4 final-model calibrators were saved with scikit-learn 1.8.0.
+
+numpy==2.4.3
+pandas==3.0.3
+pyarrow==24.0.0
+scikit-learn==1.8.0
+xgboost==3.2.0
+shap==0.51.0
+PyYAML==6.0.3

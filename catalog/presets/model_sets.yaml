@@ -1,0 +1,298 @@
+model_sets:
+  direct_xgboost_oof:
+    pipeline_type: direct
+    models:
+      continuous: {}
+      middle: {}
+      direct:
+        PF:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 6
+            learning_rate: 0.1
+            n_estimators: 150
+            subsample: 0.8
+            colsample_bytree: 0.8
+            scale_pos_weight: 1
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+  paper_hier_xgboost_oof:
+    pipeline_type: hierarchical
+    models:
+      continuous:
+        speed_pws_mps:
+          backend: xgboost
+          trainer: oof
+          task: regression
+          model_params:
+            objective: reg:squarederror
+            eval_metric: rmse
+            max_depth: 6
+            learning_rate: 0.1
+            n_estimators: 100
+            subsample: 0.8
+            colsample_bytree: 0.8
+            min_child_weight: 1
+            gamma: 0
+            reg_alpha: 0
+            reg_lambda: 1
+          trainer_params:
+            random_state: 2025
+            early_stopping_rounds: 20
+        grip_kg:
+          backend: xgboost
+          trainer: oof
+          task: regression
+          model_params:
+            objective: reg:squarederror
+            eval_metric: rmse
+            max_depth: 6
+            learning_rate: 0.1
+            n_estimators: 100
+            subsample: 0.8
+            colsample_bytree: 0.8
+          trainer_params:
+            random_state: 2025
+            early_stopping_rounds: 20
+        mets_week:
+          backend: xgboost
+          trainer: oof
+          task: regression
+          model_params:
+            objective: reg:squarederror
+            eval_metric: rmse
+            max_depth: 6
+            learning_rate: 0.1
+            n_estimators: 100
+            subsample: 0.8
+            colsample_bytree: 0.8
+          trainer_params:
+            random_state: 2025
+            early_stopping_rounds: 20
+      middle:
+        S:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+        W:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+        I:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+      final:
+        PF:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          mode: hybrid_all
+          include_stage1_preds: true
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+      direct: {}
+  hier_xgboof3_hybrid:
+    pipeline_type: hierarchical
+    models:
+      continuous:
+        speed_pws_mps:
+          backend: xgboost
+          trainer: oof
+          task: regression
+          model_params:
+            objective: reg:squarederror
+            eval_metric: rmse
+            max_depth: 6
+            learning_rate: 0.1
+            n_estimators: 100
+            subsample: 0.8
+            colsample_bytree: 0.8
+            min_child_weight: 1
+            gamma: 0
+            reg_alpha: 0
+            reg_lambda: 1
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            early_stopping_rounds: 20
+        grip_kg:
+          backend: xgboost
+          trainer: oof
+          task: regression
+          model_params:
+            objective: reg:squarederror
+            eval_metric: rmse
+            max_depth: 6
+            learning_rate: 0.1
+            n_estimators: 100
+            subsample: 0.8
+            colsample_bytree: 0.8
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            early_stopping_rounds: 20
+        mets_week:
+          backend: xgboost
+          trainer: oof
+          task: regression
+          model_params:
+            objective: reg:squarederror
+            eval_metric: rmse
+            max_depth: 6
+            learning_rate: 0.1
+            n_estimators: 100
+            subsample: 0.8
+            colsample_bytree: 0.8
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            early_stopping_rounds: 20
+      middle:
+        S:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+        W:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+        I:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+      final:
+        PF:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          mode: hybrid_all
+          include_stage1_preds: true
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            calibrate: sigmoid
+            early_stopping_rounds: 50
+      direct: {}
+  pf_direct_xgboof_q2:
+    pipeline_type: direct
+    models:
+      continuous: {}
+      middle: {}
+      direct:
+        PF:
+          backend: xgboost
+          trainer: oof
+          task: classification
+          model_params:
+            objective: binary:logistic
+            eval_metric: logloss
+            max_depth: 4
+            learning_rate: 0.1
+            n_estimators: 100
+            scale_pos_weight: 1
+            n_jobs: 16
+          trainer_params:
+            random_state: 2025
+            n_splits: 5
+            early_stopping_rounds: 0

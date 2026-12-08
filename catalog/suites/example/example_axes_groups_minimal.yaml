@@ -1,0 +1,40 @@
+# Minimal axes_groups example.
+# Runs one hierarchical experiment from preset feature/target/model blocks.
+
+presets:
+  files:
+    - catalog/presets/feature_sets.yaml
+    - catalog/presets/target_sets.yaml
+    - catalog/presets/model_sets.yaml
+
+suite:
+  name: example_axes_groups_minimal
+  mode: axes_groups
+  seed: 2025
+  fail_fast: true
+
+  base_experiment:
+    id:
+      key: "no"
+    split:
+      train_size: 0.7
+      val_size: 0.15
+      test_size: 0.15
+      stratify: true
+      cv_folds: 5
+      random_state: 2025
+    advanced:
+      ablation:
+        enabled: false
+    diagnostics:
+      profile: none
+
+  axes_groups:
+    - name: hierarchical_pf
+      axes:
+        feature_set:
+          - rev_k10_no_tug
+        target_set:
+          - hier_s_awgs_w_fried_i_ipaq_pf
+        model_set:
+          - paper_hier_xgboost_oof

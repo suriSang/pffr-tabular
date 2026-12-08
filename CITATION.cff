@@ -1,0 +1,60 @@
+# Citation File Format 1.2.0
+# https://citation-file-format.github.io/
+#
+# GitHub renders this file as a "Cite this repository" widget on the
+# repository sidebar. Replace the bracketed fields with your actual
+# author and publication metadata.
+
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the associated paper."
+title: "Physical Frailty Tabular Pipeline"
+abstract: >-
+  Public post-ETL experiment pipeline for tabular physical frailty modeling:
+  catalog-driven feature, target, and model definitions; hierarchical and
+  direct XGBoost training with out-of-fold stages; ablation expansion;
+  threshold analysis; and SHAP-based feature attribution.
+type: software
+version: "0.2.0"
+license: Apache-2.0
+repository-code: "https://github.com/suriSang/pffr-tabular"
+# Fill in the Zenodo DOI URL once the GitHub release is archived.
+# url: "https://doi.org/[Zenodo DOI]"
+
+authors:
+  - family-names: "[Family Name]"
+    given-names: "[Given Names]"
+    # email: "you@example.com"
+    # affiliation: "[Your Affiliation]"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+
+keywords:
+  - physical frailty
+  - sarcopenia
+  - clinical machine learning
+  - tabular data
+  - XGBoost
+  - hierarchical classification
+  - SHAP
+  - feature selection
+  - reproducibility
+
+# Once the Scientific Reports manuscript is published, uncomment this
+# block and fill in the DOI and bibliographic fields. GitHub will then
+# show the paper citation as the preferred reference.
+#
+# preferred-citation:
+#   type: article
+#   title: "[Paper Title]"
+#   authors:
+#     - family-names: "[Family Name]"
+#       given-names: "[Given Names]"
+#       # affiliation: "[Your Affiliation]"
+#       # orcid: "https://orcid.org/0000-0000-0000-0000"
+#   journal: "Scientific Reports"
+#   year: 2026
+#   volume: 0
+#   issue: 0
+#   start: 0
+#   end: 0
+#   doi: "10.1038/s41598-XXX-XXXXX-X"
+#   url: "https://doi.org/10.1038/s41598-XXX-XXXXX-X"
