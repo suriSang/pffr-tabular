@@ -2,8 +2,7 @@
 # https://citation-file-format.github.io/
 #
 # GitHub renders this file as a "Cite this repository" widget on the
-# repository sidebar. Replace the bracketed fields with your actual
-# author and publication metadata.
+# repository sidebar. The authors are listed in manuscript order.
 
 cff-version: 1.2.0
 message: "If you use this software, please cite both the software and the associated paper."
@@ -17,15 +16,36 @@ type: software
 version: "0.2.0"
 license: Apache-2.0
 repository-code: "https://github.com/suriSang/pffr-tabular"
-# Fill in the Zenodo DOI URL once the GitHub release is archived.
-# url: "https://doi.org/[Zenodo DOI]"
+# Add the version DOI after the release is archived by Zenodo.
 
 authors:
-  - family-names: "[Family Name]"
-    given-names: "[Given Names]"
-    # email: "you@example.com"
-    # affiliation: "[Your Affiliation]"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Lee"
+    given-names: "Myeounggon"
+    affiliation: "Seoul National University, Republic of Korea"
+  - family-names: "Kang"
+    given-names: "Sanghun"
+    affiliation: "Pohang University of Science and Technology, Republic of Korea"
+  - family-names: "Hong"
+    given-names: "Myungrae"
+    affiliation: "Pohang University of Science and Technology, Republic of Korea"
+  - family-names: "Park"
+    given-names: "Hwayoung"
+    affiliation: "Dong-A University, Republic of Korea"
+  - family-names: "Choi"
+    given-names: "Hyejin"
+    affiliation: "Dong-A University, Republic of Korea"
+  - family-names: "Lim"
+    given-names: "Jae-Young"
+    affiliation: "Seoul National University, Republic of Korea"
+  - family-names: "Beom"
+    given-names: "Jaewon"
+    affiliation: "Seoul National University, Republic of Korea"
+  - family-names: "Kang"
+    given-names: "Daeshik"
+    affiliation: "Pohang University of Science and Technology, Republic of Korea"
+  - family-names: "Youm"
+    given-names: "Changhong"
+    affiliation: "Dong-A University, Republic of Korea"
 
 keywords:
   - physical frailty
@@ -38,23 +58,4 @@ keywords:
   - feature selection
   - reproducibility
 
-# Once the Scientific Reports manuscript is published, uncomment this
-# block and fill in the DOI and bibliographic fields. GitHub will then
-# show the paper citation as the preferred reference.
-#
-# preferred-citation:
-#   type: article
-#   title: "[Paper Title]"
-#   authors:
-#     - family-names: "[Family Name]"
-#       given-names: "[Given Names]"
-#       # affiliation: "[Your Affiliation]"
-#       # orcid: "https://orcid.org/0000-0000-0000-0000"
-#   journal: "Scientific Reports"
-#   year: 2026
-#   volume: 0
-#   issue: 0
-#   start: 0
-#   end: 0
-#   doi: "10.1038/s41598-XXX-XXXXX-X"
-#   url: "https://doi.org/10.1038/s41598-XXX-XXXXX-X"
+# Add preferred-citation when the manuscript has a publication record.

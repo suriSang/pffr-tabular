@@ -1,7 +1,7 @@
 Physical Frailty Tabular Pipeline
 Copyright 2026 [Copyright Holder]
 
-This product includes software developed by [Copyright Holder].
+Software authors and affiliations are listed in CITATION.cff.
 
 Licensed under the Apache License, Version 2.0 (the "License").
 You may obtain a copy of the License in the accompanying LICENSE file
@@ -25,19 +25,19 @@ If you use this software in academic work, please cite both the
 software release and the associated manuscript:
 
   Software:
-    [Copyright Holder] (2026). Physical Frailty Tabular Pipeline
-    (Version 0.2.0) [Computer software].
+    Lee, M., Kang, S., Hong, M., Park, H., Choi, H., Lim, J.-Y., Beom, J.,
+    Kang, D., & Youm, C. (2026). Physical Frailty Tabular Pipeline (Version
+    0.2.0) [Computer software].
     https://github.com/suriSang/pffr-tabular
-    Archived at Zenodo: https://doi.org/[Zenodo DOI]
 
-  Paper:
-    [Author(s)] ([Year]). [Paper Title]. Scientific Reports,
-    [Volume]([Issue]), [Article number].
-    https://doi.org/[Manuscript DOI]
+  Associated manuscript:
+    Lee, M., Kang, S., Hong, M., Park, H., Choi, H., Lim, J.-Y., Beom, J.,
+    Kang, D., & Youm, C. Machine learning identifies multidomain functional
+    indicators of physical function focused frailty at risk in Korean older
+    adults living in the community.
 
-Replace the bracketed fields once the Zenodo archive is created and
-the Scientific Reports manuscript is assigned a DOI. Keep this NOTICE
-file synchronized with CITATION.cff.
+Add the version DOI after the software is archived by Zenodo.
+Cite the manuscript using its publication record when available.
 
 ------------------------------------------------------------------------
 Third-party components
