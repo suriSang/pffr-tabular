@@ -2,10 +2,10 @@
 # https://citation-file-format.github.io/
 #
 # GitHub renders this file as a "Cite this repository" widget on the
-# repository sidebar. The authors are listed in manuscript order.
+# repository sidebar.
 
 cff-version: 1.2.0
-message: "If you use this software, please cite both the software and the associated paper."
+message: "If you use this software, please cite both the software and the associated manuscript."
 title: "Physical Frailty Tabular Pipeline"
 abstract: >-
   Public post-ETL experiment pipeline for tabular physical frailty modeling:
@@ -19,33 +19,9 @@ repository-code: "https://github.com/suriSang/pffr-tabular"
 # Add the version DOI after the release is archived by Zenodo.
 
 authors:
-  - family-names: "Lee"
-    given-names: "Myeounggon"
-    affiliation: "Seoul National University, Republic of Korea"
   - family-names: "Kang"
     given-names: "Sanghun"
     affiliation: "Pohang University of Science and Technology, Republic of Korea"
-  - family-names: "Hong"
-    given-names: "Myungrae"
-    affiliation: "Pohang University of Science and Technology, Republic of Korea"
-  - family-names: "Park"
-    given-names: "Hwayoung"
-    affiliation: "Dong-A University, Republic of Korea"
-  - family-names: "Choi"
-    given-names: "Hyejin"
-    affiliation: "Dong-A University, Republic of Korea"
-  - family-names: "Lim"
-    given-names: "Jae-Young"
-    affiliation: "Seoul National University, Republic of Korea"
-  - family-names: "Beom"
-    given-names: "Jaewon"
-    affiliation: "Seoul National University, Republic of Korea"
-  - family-names: "Kang"
-    given-names: "Daeshik"
-    affiliation: "Pohang University of Science and Technology, Republic of Korea"
-  - family-names: "Youm"
-    given-names: "Changhong"
-    affiliation: "Dong-A University, Republic of Korea"
 
 keywords:
   - physical frailty
@@ -58,4 +34,37 @@ keywords:
   - feature selection
   - reproducibility
 
-# Add preferred-citation when the manuscript has a publication record.
+references:
+  - type: unpublished
+    title: >-
+      Machine learning identifies multidomain functional indicators of physical
+      function focused frailty at risk in Korean older adults living in the
+      community
+    authors:
+      - family-names: "Lee"
+        given-names: "Myeounggon"
+        affiliation: "Seoul National University, Republic of Korea"
+      - family-names: "Kang"
+        given-names: "Sanghun"
+        affiliation: "Pohang University of Science and Technology, Republic of Korea"
+      - family-names: "Hong"
+        given-names: "Myungrae"
+        affiliation: "Pohang University of Science and Technology, Republic of Korea"
+      - family-names: "Park"
+        given-names: "Hwayoung"
+        affiliation: "Dong-A University, Republic of Korea"
+      - family-names: "Choi"
+        given-names: "Hyejin"
+        affiliation: "Dong-A University, Republic of Korea"
+      - family-names: "Lim"
+        given-names: "Jae-Young"
+        affiliation: "Seoul National University, Republic of Korea"
+      - family-names: "Beom"
+        given-names: "Jaewon"
+        affiliation: "Seoul National University, Republic of Korea"
+      - family-names: "Kang"
+        given-names: "Daeshik"
+        affiliation: "Pohang University of Science and Technology, Republic of Korea"
+      - family-names: "Youm"
+        given-names: "Changhong"
+        affiliation: "Dong-A University, Republic of Korea"
