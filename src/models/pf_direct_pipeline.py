@@ -1,7 +1,7 @@
 """
-PF direct pipeline.
+Direct PFFR classification pipeline.
 
-This pipeline trains a single-stage binary classifier for the final PF label.
+This pipeline trains a single-stage binary classifier for the study's PFFR outcome.
 """
 
 from pathlib import Path
@@ -17,7 +17,7 @@ from .xgb_trainer import XGBTrainer
 
 
 class PFDirectPipeline(BasePipeline):
-    """Single-stage PF prediction pipeline."""
+    """Single-stage PFFR prediction pipeline."""
 
     def __init__(self, config: Dict, output_dir: Optional[Path] = None, mode: str = "experiment"):
         super().__init__(config, output_dir, mode)
@@ -30,8 +30,8 @@ class PFDirectPipeline(BasePipeline):
         X_val: pd.DataFrame,
         y_val: pd.Series,
     ) -> Dict[str, Dict[str, float]]:
-        """Train direct PF models."""
-        self.logger.section("PF Direct Training")
+        """Train direct PFFR models."""
+        self.logger.section("Direct PFFR Training")
 
         direct_models = self.config.get("models", {}).get("direct", {})
         if not direct_models:
@@ -40,7 +40,7 @@ class PFDirectPipeline(BasePipeline):
         results = {}
         for model_name, model_spec in direct_models.items():
             self.logger.info(f"\n{'=' * 80}")
-            self.logger.info(f"Training: {model_name} (PF Direct)")
+            self.logger.info(f"Training: {model_name} (direct PFFR classifier)")
             self.logger.info(f"{'=' * 80}")
 
             random_state = self.config["experiment"]["seed"]
@@ -95,7 +95,7 @@ class PFDirectPipeline(BasePipeline):
             }
             self.save_model(model, model_name, "pf_direct")
 
-        self.logger.info(f"\nPF Direct training complete: Trained {len(self.pf_models)} models")
+        self.logger.info(f"\nDirect PFFR training complete: Trained {len(self.pf_models)} models")
         return results
 
     def evaluate(
@@ -104,8 +104,8 @@ class PFDirectPipeline(BasePipeline):
         y_test: pd.Series,
         idx_test: Optional[pd.Index] = None,
     ) -> Dict[str, Dict[str, float]]:
-        """Evaluate direct PF models."""
-        self.logger.section("PF Direct Evaluation")
+        """Evaluate direct PFFR models."""
+        self.logger.section("Direct PFFR Evaluation")
 
         results = {}
         for model_name, model in self.pf_models.items():
@@ -126,7 +126,7 @@ class PFDirectPipeline(BasePipeline):
         return results
 
     def predict(self, X: pd.DataFrame, model_name: Optional[str] = None) -> np.ndarray:
-        """Predict PF labels."""
+        """Predict PFFR labels."""
         if model_name is None:
             if not self.pf_models:
                 raise ValueError("No models trained")
@@ -138,7 +138,7 @@ class PFDirectPipeline(BasePipeline):
         return self.pf_models[model_name].predict(X)
 
     def predict_proba(self, X: pd.DataFrame, model_name: Optional[str] = None) -> np.ndarray:
-        """Predict PF probabilities."""
+        """Predict PFFR probabilities."""
         if model_name is None:
             if not self.pf_models:
                 raise ValueError("No models trained")

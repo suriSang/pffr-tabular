@@ -1,6 +1,6 @@
 feature_sets:
   all_features:
-    description: All processed feature domains, with direct frailty-criterion variables
+    description: All processed feature domains, with measurements used to define PFFR
       and highly collinear gait length/time measures excluded.
     join: outer
     sources:

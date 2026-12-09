@@ -212,7 +212,7 @@ def compute_alpha_swi(exp_dir: Path) -> Tuple[float, float, float]:
     Compute S/W/I contribution ratios (α_S, α_W, α_I) for hierarchical pipeline
 
     Formula:
-        For each PF=1 sample i, let A_i = {k ∈ {S,W,I} | k_pred_i = 1}
+        For each PFFR-positive sample i (PF=1), let A_i = {k ∈ {S,W,I} | k_pred_i = 1}
         Contribution: c_k(i) = 1/|A_i| if k ∈ A_i, else 0
         Total contribution: C_k = Σ_i c_k(i)
         Ratio: α_k = C_k / (C_S + C_W + C_I)
@@ -894,12 +894,12 @@ def collect_model_files(exp_dir: Path, architecture: str) -> Dict[str, Any]:
                 }
 
     elif architecture == "direct":
-        # Direct PF model (models/pf_direct/)
+        # Direct PFFR model (models/pf_direct/)
         pf_models_dir = models_dir / "pf_direct"
         if pf_models_dir.exists():
             pkl_files = list(pf_models_dir.glob("*.pkl"))
             if pkl_files:
-                pkl_file = pkl_files[0]  # Usually just one PF model
+                pkl_file = pkl_files[0]  # Usually just one PFFR model
                 json_file = pkl_file.with_suffix(".json")
                 models["pf"] = {
                     "model": f"models/pf_direct/{pkl_file.name}",
@@ -972,7 +972,7 @@ def collect_all_artifacts(exp_dir: Path, architecture: str) -> Dict[str, str]:
             artifacts[imp_file.stem] = imp_file.name
 
     elif architecture == "direct":
-        # Direct PF predictions
+        # Direct PFFR predictions
         pf_pred_file = exp_dir / "pf_predictions.csv"
         if pf_pred_file.exists():
             artifacts["pf_predictions"] = "pf_predictions.csv"

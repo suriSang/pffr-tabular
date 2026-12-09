@@ -1,5 +1,5 @@
 """
-Public diagnostics configuration.
+Experiment diagnostics configuration.
 
 Only threshold operating-point analysis and SHAP are exposed in this release.
 """

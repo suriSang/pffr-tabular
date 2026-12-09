@@ -1,6 +1,6 @@
 """
 계층적 파이프라인
-Stage 1: Continuous 회귀 -> Stage 2: Middle 분류 -> Stage 3: Final PF (논리식)
+Stage 1: 연속형 지표 회귀 -> Stage 2: 구성요소 분류 -> Stage 3: PFFR 분류
 """
 
 import pandas as pd
@@ -291,21 +291,21 @@ class HierarchicalPipeline(BasePipeline):
         stage1_oof: Optional[Dict[str, np.ndarray]] = None
     ) -> Dict[str, Any]:
         """
-        Stage 3: Final PF Combiner Model 학습 (XGBoost on Stage 2 OOF)
+        Stage 3: PFFR 결합 모델 학습 (XGBoost on Stage 2 OOF)
 
         OR 로직 대신 XGBoost combiner를 사용하여 Stage 2 확률들을 결합.
         OOF-based training으로 data leakage 방지.
 
         Args:
             X_dev: train+val 전체 피처 (원본 X_base, NOT augmented!)
-            y_final_dev: train+val 전체 Final PF 타깃
+            y_final_dev: 개발셋의 PFFR 타깃
             stage2_oof: {label_name: oof_probabilities} - Stage 2 OOF 확률들
             stage1_oof: {target_name: oof_predictions} - Stage 1 OOF 예측값 (optional)
 
         Returns:
             Stage 3 학습 결과 딕셔너리
         """
-        self.logger.section("Stage 3: Final PF Combiner Training")
+        self.logger.section("Stage 3: PFFR Combiner Training")
 
         # final 섹션에서 설정 로드
         final_cfg = self.config.get('models', {}).get('final', {})
@@ -614,18 +614,18 @@ class HierarchicalPipeline(BasePipeline):
         stage2_oof: Dict[str, np.ndarray]
     ) -> Optional[np.ndarray]:
         """
-        Stage 2 OOF predictions로부터 PF OOF probability 계산
+        Stage 2 OOF 예측값으로부터 PFFR OOF 확률 계산
 
         OOF-based threshold selection을 위해 사용됨.
         Stage 2 모델의 OOF predictions (train+val 데이터에 대한 holdout 예측)을
-        논리식 rule (OR/AND)에 따라 결합하여 Final PF 확률 계산.
+        논리식 rule (OR/AND)에 따라 결합하여 PFFR 확률 계산.
 
         Args:
             stage2_oof: {label_name: oof_predictions array}
                         각 Stage 2 모델의 OOF predictions (XGBTrainer.oof_predictions)
 
         Returns:
-            PF OOF probability array, or None if not available
+            PFFR OOF probability array, or None if not available
             Shape: (n_samples,), values in [0, 1]
         """
         # 설정에서 논리식 rule 및 입력 확인
@@ -684,14 +684,14 @@ class HierarchicalPipeline(BasePipeline):
         use_stage1_predictions: bool = True
     ) -> np.ndarray:
         """
-        Stage 3: Final PF 예측 (논리식 또는 XGBoost combiner)
+        Stage 3: PFFR 예측 (논리식 또는 XGBoost combiner)
 
         Args:
             X: 피처 DataFrame
             use_stage1_predictions: Stage 1 예측값 사용 여부
 
         Returns:
-            Final PF 예측 배열
+            PFFR 예측 배열
         """
         # Stage 2 예측
         middle_preds = self.predict_stage2(X, use_stage1_predictions)
@@ -750,7 +750,7 @@ class HierarchicalPipeline(BasePipeline):
         use_stage1_predictions: bool = True
     ) -> Tuple[np.ndarray, np.ndarray, Optional[np.ndarray]]:
         """
-        Stage 3: Final PF 확률 예측
+        Stage 3: PFFR 확률 예측
 
         Args:
             X: 피처 DataFrame
@@ -901,7 +901,7 @@ class HierarchicalPipeline(BasePipeline):
         final_proba = None
 
         if y_final is not None:
-            self.logger.info("\n--- Stage 3: Final PF ---")
+            self.logger.info("\n--- Stage 3: PFFR classification ---")
 
             # 논리식 예측 (항상 계산)
             # Stage 2 binary predictions 사용
@@ -976,7 +976,7 @@ class HierarchicalPipeline(BasePipeline):
             # 평가 - 논리식
             if stage3_pred_logic is not None:
                 metrics_logic = evaluate_classification(y_final, stage3_pred_logic, stage3_proba_chain_or)
-                self.logger.info(f"\n  Final PF (Logical OR):")
+                self.logger.info(f"\n  PFFR (Logical OR):")
                 for metric, value in metrics_logic.items():
                     self.logger.info(f"    {metric}: {value:.4f}")
             else:
@@ -985,7 +985,7 @@ class HierarchicalPipeline(BasePipeline):
             # 평가 - XGBoost (있으면)
             if stage3_pred_stage3 is not None:
                 metrics_xgb = evaluate_classification(y_final, stage3_pred_stage3, stage3_proba_stage3)
-                self.logger.info(f"\n  Final PF (XGBoost combiner):")
+                self.logger.info(f"\n  PFFR (XGBoost combiner):")
                 for metric, value in metrics_xgb.items():
                     self.logger.info(f"    {metric}: {value:.4f}")
             else:
@@ -1062,7 +1062,7 @@ class HierarchicalPipeline(BasePipeline):
             X_test: 테스트 피처
             y_continuous_dict: 연속 타깃 딕셔너리
             y_middle_dict: Middle 라벨 딕셔너리
-            y_final: Final PF 라벨
+            y_final: PFFR 라벨
             idx_test: 테스트 인덱스 (diagnostics용)
 
         Returns:

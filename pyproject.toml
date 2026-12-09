@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pf-tabular"
 version = "0.2.0"
-description = "Public post-ETL experiment pipeline for tabular physical frailty modeling."
+description = "Tabular analysis code for a study of physical function-focused frailty at risk (PFFR) screening."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

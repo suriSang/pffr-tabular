@@ -98,7 +98,7 @@ def run_diagnose_experiment(
     # ========================================
     logger.info("\n[Step 3] Collecting Predictions")
 
-    # Diagnose mode uses the public prediction artifacts written by runner.py.
+    # Experiment diagnostics use the prediction files written by runner.py.
 
     try:
         # Test predictions 로드 (new structure: predictions/)
@@ -106,7 +106,7 @@ def run_diagnose_experiment(
         predictions_dir = exp_dir / "predictions"
 
         if target_type == 'hierarchical':
-            # Hierarchical: stage3_predictions.csv에서 PF 예측 로드
+            # Hierarchical: stage3_predictions.csv에서 PFFR 예측 로드
             pf_test_path = predictions_dir / "stage3_predictions.csv"
         else:
             # Direct: pf_predictions.csv에서 로드
@@ -368,17 +368,17 @@ def run_diagnose_experiment(
         # Use pf_row from artifacts (preferred) or fallback to CSV file
         if pf_row_from_artifacts is not None:
             pf_row = pf_row_from_artifacts
-            logger.info("  Using PF metrics from artifacts")
+            logger.info("  Using PFFR metrics from artifacts")
         else:
             # Fallback: load from CSV file
             pf_metrics_path = exp_dir / "pf_metrics.csv"
             if pf_metrics_path.exists():
                 pf_df = pd.read_csv(pf_metrics_path)
                 pf_row = pf_df.iloc[0] if len(pf_df) > 0 else pd.Series()
-                logger.info("  Loaded PF metrics from CSV file")
+                logger.info("  Loaded PFFR metrics from CSV file")
             else:
                 pf_row = pd.Series()
-                logger.warning("  [WARN] No PF metrics available")
+                logger.warning("  [WARN] No PFFR metrics available")
 
         # Suite summary row 구성
         summary = diag_summary.get('summary', {})
@@ -584,7 +584,7 @@ def run_diagnose_suite(
     logger.info("Generating Generic Suite-Level Summaries")
     logger.info("=" * 100)
 
-    # 5.5.1 PF metrics summary (suite_pf_metrics_summary.csv)
+    # 5.5.1 PFFR metrics summary (suite_pf_metrics_summary.csv)
     try:
         pf_rows = []
         for result in all_results:
@@ -606,11 +606,11 @@ def run_diagnose_suite(
 
             suite_pf_path = out_root / "suite_pf_metrics_summary.csv"
             suite_pf.to_csv(suite_pf_path, index=False, encoding='utf-8-sig')
-            logger.info(f"[OK] PF metrics summary saved: {suite_pf_path}")
+            logger.info(f"[OK] PFFR metrics summary saved: {suite_pf_path}")
         else:
             logger.warning("  No successful experiments with pf_metrics.csv found")
     except Exception as e:
-        logger.warning(f"[WARN] Failed to generate PF metrics summary: {e}")
+        logger.warning(f"[WARN] Failed to generate PFFR metrics summary: {e}")
         import traceback
         logger.warning(traceback.format_exc())
 

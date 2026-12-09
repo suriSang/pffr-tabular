@@ -448,10 +448,10 @@ class ConfigDataLoader:
         exclude_list = self.config.get('exclude_patients', [])
 
         if not exclude_list:
-            self.logger.info("\nNo patients to exclude")
+            self.logger.info("\nNo participants to exclude")
             return features, continuous_targets, middle_labels, final_label
 
-        self.logger.info(f"\nExcluding patients: {exclude_list}")
+        self.logger.info(f"\nExcluding participants: {exclude_list}")
 
         # 원본 파일에서 ID 로드 (features는 이미 ID 컬럼 제거됨)
         # 첫 번째 소스 파일에서 ID 가져오기
@@ -461,7 +461,7 @@ class ConfigDataLoader:
 
         # ID 컬럼이 있는지 확인
         if self.id_key not in df_with_id.columns:
-            self.logger.warning(f"ID key '{self.id_key}' not found in source file. Cannot exclude patients.")
+            self.logger.warning(f"ID key '{self.id_key}' not found in source file. Cannot exclude participants.")
             return features, continuous_targets, middle_labels, final_label
 
         # 제외할 인덱스 찾기
@@ -469,12 +469,12 @@ class ConfigDataLoader:
         exclude_indices = df_with_id[exclude_mask].index
 
         if len(exclude_indices) == 0:
-            self.logger.warning(f"No matching patients found in data: {exclude_list}")
+            self.logger.warning(f"No matching participants found in data: {exclude_list}")
             return features, continuous_targets, middle_labels, final_label
 
         # 실제 제외된 환자 번호
         excluded_patients = df_with_id.loc[exclude_indices, self.id_key].tolist()
-        self.logger.info(f"  Found and excluding {len(excluded_patients)} patients: {excluded_patients}")
+        self.logger.info(f"  Found and excluding {len(excluded_patients)} participants: {excluded_patients}")
 
         # 인덱스 기준으로 제외
         valid_indices = features.index.difference(exclude_indices)

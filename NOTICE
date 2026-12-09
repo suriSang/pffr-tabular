@@ -1,4 +1,4 @@
-Physical Frailty Tabular Pipeline
+Physical Function Focused Frailty at Risk (PFFR) Tabular Pipeline
 Copyright 2026 Sanghun Kang
 
 Sanghun Kang is the author of the software.
@@ -24,10 +24,13 @@ Citation
 If you use this software in academic work, please cite both the
 software release and the associated manuscript:
 
-  Software:
-    Kang, S. (2026). Physical Frailty Tabular Pipeline (Version 0.2.0)
-    [Computer software].
+  Software repository
+    Kang, S. (2026). Physical Function Focused Frailty at Risk (PFFR)
+    Tabular Pipeline [Computer software].
     https://github.com/suriSang/pffr-tabular
+
+  Archived release (v0.2.0)
+    https://doi.org/10.5281/zenodo.24974936
 
   Associated manuscript:
     Lee, M., Kang, S., Hong, M., Park, H., Choi, H., Lim, J.-Y., Beom, J.,
@@ -35,7 +38,6 @@ software release and the associated manuscript:
     indicators of physical function focused frailty at risk in Korean older
     adults living in the community.
 
-Add the version DOI after the software is archived by Zenodo.
 Cite the manuscript using its publication record when available.
 
 ------------------------------------------------------------------------

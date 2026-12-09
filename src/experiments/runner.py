@@ -403,7 +403,7 @@ def evaluate_selection_split(
         X_dev: Dev features (train + val combined, with original index)
         y_continuous_dev: Stage 1 targets (dict of Series)
         y_middle_dev: Stage 2 targets (dict of Series)
-        y_final_dev: Final PF target (Series)
+        y_final_dev: PFFR target (Series)
         selection_split_cfg: Selection split configuration
             - seeds: List[int]
             - val_ratio: float

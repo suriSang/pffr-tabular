@@ -6,17 +6,17 @@
 
 cff-version: 1.2.0
 message: "If you use this software, please cite both the software and the associated manuscript."
-title: "Physical Frailty Tabular Pipeline"
+title: "Physical Function Focused Frailty at Risk (PFFR) Tabular Pipeline"
 abstract: >-
-  Public post-ETL experiment pipeline for tabular physical frailty modeling:
-  catalog-driven feature, target, and model definitions; hierarchical and
-  direct XGBoost training with out-of-fold stages; ablation expansion;
-  threshold analysis; and SHAP-based feature attribution.
+  Tabular analysis code for a study of physical function-focused frailty at
+  risk (PFFR) screening. The workflow includes hierarchical and direct
+  XGBoost modeling, feature selection, threshold and calibration assessment,
+  bootstrap confidence intervals, and SHAP-based feature attribution.
 type: software
 version: "0.2.0"
 license: Apache-2.0
 repository-code: "https://github.com/suriSang/pffr-tabular"
-# Add the version DOI after the release is archived by Zenodo.
+# The paper's v0.2.0 release is archived at https://doi.org/10.5281/zenodo.24974936.
 
 authors:
   - family-names: "Kang"
@@ -24,8 +24,8 @@ authors:
     affiliation: "Pohang University of Science and Technology, Republic of Korea"
 
 keywords:
-  - physical frailty
-  - sarcopenia
+  - physical function-focused frailty at risk
+  - PFFR
   - clinical machine learning
   - tabular data
   - XGBoost

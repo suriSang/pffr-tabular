@@ -1,9 +1,9 @@
 """
 SHAP-based Feature Importance Analysis Module
 
-PF(Physical Frailty) 진단을 위한 SHAP 기반 feature importance 분석
+연구의 PFFR 분류 모델을 위한 SHAP 기반 특성 기여도 분석
 
-- pf_end_to_end: 전체 파이프라인에 대한 end-to-end SHAP
+- pf_end_to_end: PFFR 예측 함수 출력에 대한 SHAP
 - pf_stage3: Stage 3 XGBoost combiner에 대한 직접 SHAP
   - Stage 3 모델이 있으면 자동 사용 (TreeExplainer - 빠르고 정확)
   - meta_only 모드: stage2_proba_S/W/I + optional stage1_pred features
@@ -734,7 +734,7 @@ def _compute_stage_shap(
 
 
 # ============================================================================
-# PF End-to-End SHAP
+# SHAP for the PFFR prediction function
 # ============================================================================
 
 def _compute_pf_end_to_end_shap(
@@ -748,7 +748,7 @@ def _compute_pf_end_to_end_shap(
     random_state: int = 42
 ) -> Dict[str, Any]:
     """
-    PF End-to-End SHAP 계산
+    PFFR 예측 함수 출력에 대한 SHAP 계산
 
     Direct 파이프라인: 직접 TreeExplainer
     Hierarchical 파이프라인: KernelExplainer로 전체 파이프라인 래핑
@@ -758,7 +758,7 @@ def _compute_pf_end_to_end_shap(
 
     try:
         if target_type in ['direct', 'pf_direct']:
-            # Direct pipeline - load PF model and use TreeExplainer
+            # Direct pipeline - load the PFFR model and use TreeExplainer
             pf_models = _load_models_for_stage(models_dir, "pf_direct")
 
             if not pf_models:
@@ -769,7 +769,7 @@ def _compute_pf_end_to_end_shap(
             model = info["model"]
             is_oof = info["is_oof"]
 
-            logger.info(f"  Using direct PF model: {model_name} (OOF={is_oof})")
+            logger.info(f"  Using direct PFFR model: {model_name} (OOF={is_oof})")
 
             if is_oof:
                 shap_values = _compute_shap_xgb_oof(model, X_sub, 'classification')
@@ -859,7 +859,7 @@ def _compute_pf_end_to_end_shap(
                 random_state=random_state
             )
 
-        # Get PF predictions aligned with X_sub
+        # Get PFFR predictions aligned with X_sub
         pf_aligned = pf_preds.loc[pf_preds.index.intersection(X_sub.index)]
         y_true = pf_aligned["y_true"].values if "y_true" in pf_aligned.columns else None
         y_pred = pf_aligned["y_pred"].values if "y_pred" in pf_aligned.columns else None
@@ -898,12 +898,12 @@ def _compute_pf_end_to_end_shap(
         }
 
     except Exception as e:
-        logger.error(f"  PF end-to-end SHAP failed: {e}")
+        logger.error(f"  SHAP for the PFFR prediction function failed: {e}")
         return {"status": f"error: {str(e)}"}
 
 
 # ============================================================================
-# PF Stage 3 SHAP (Stage 3 XGBoost Combiner)
+# PFFR Stage 3 SHAP (Stage 3 XGBoost Combiner)
 # ============================================================================
 
 def _compute_pf_stage3_shap(
@@ -916,7 +916,7 @@ def _compute_pf_stage3_shap(
     random_state: int = 42
 ) -> Dict[str, Any]:
     """
-    PF Stage 3 SHAP 계산 (Stage 3 XGBoost Combiner 전용)
+    PFFR Stage 3 SHAP 계산 (Stage 3 XGBoost Combiner 전용)
 
     Stage 3 모델이 존재하면 해당 모델에 대한 SHAP를 직접 계산.
     TreeExplainer를 사용하여 빠르고 정확한 SHAP 값 계산.
@@ -924,7 +924,7 @@ def _compute_pf_stage3_shap(
     Args:
         exp_dir: 실험 디렉토리
         X_test: Test features DataFrame (원본 피처)
-        pf_preds: PF predictions DataFrame (y_true, y_pred, pf_proba)
+        pf_preds: PFFR predictions DataFrame (y_true, y_pred, pf_proba)
         shap_dir: shap/ 디렉토리
         diagnostics_dir: diagnostics/ 디렉토리
         max_samples: 최대 샘플 수
@@ -1065,7 +1065,7 @@ def _compute_pf_stage3_shap(
         logger.info(f"  Computing SHAP for {len(X_sub)} samples...")
         shap_values = _compute_shap_xgb_oof(fold_models, X_sub, task)
 
-        # 6. PF predictions 정렬
+        # 6. PFFR predictions 정렬
         pf_aligned = pf_preds.loc[pf_preds.index.intersection(sample_indices)]
         y_true = pf_aligned["y_true"].values if "y_true" in pf_aligned.columns else None
         y_pred = pf_aligned["y_pred"].values if "y_pred" in pf_aligned.columns else None
@@ -1105,7 +1105,7 @@ def _compute_pf_stage3_shap(
         }
 
     except Exception as e:
-        logger.error(f"  PF Stage 3 SHAP failed: {e}")
+        logger.error(f"  PFFR Stage 3 SHAP failed: {e}")
         import traceback
         logger.error(traceback.format_exc())
         return {"status": f"error: {str(e)}"}
@@ -1191,7 +1191,7 @@ def _compute_selection_shap(
     Args:
         exp_dir: 실험 디렉토리
         X_dev: Dev 데이터 (train + val)
-        y_dev: Dev 타겟 (PF final label)
+        y_dev: 개발셋의 PFFR 타깃
         target_type: "hierarchical" or "direct"
         config: selection_split 설정
             - seeds: List[int] - 시드 리스트
@@ -1433,7 +1433,7 @@ def _compute_selection_shap(
 
             logger.info(f"    SHAP computed: {shap_values.shape}")
 
-            # Compute PF probability for results
+            # Compute the PFFR probability for the results
             pf_proba = pf_pipeline_predict(X_sub.values)
 
             # 9. Create results
@@ -1554,8 +1554,8 @@ def run_shap_diagnostics(
     Args:
         exp_dir: Experiment 출력 디렉토리
         X_test: Test features DataFrame
-        y_test: Test labels (PF)
-        pf_proba: PF probability predictions
+        y_test: Test labels for PFFR
+        pf_proba: PFFR probability predictions
         target_type: "hierarchical" or "direct"
         config: SHAP 설정 dict
             - pf_stage3: bool or "auto" - Stage 3가 있으면 자동 사용
@@ -1595,7 +1595,7 @@ def run_shap_diagnostics(
     diagnostics_dir = exp_dir / "diagnostics"
     diagnostics_dir.mkdir(parents=True, exist_ok=True)
 
-    # Prepare PF predictions DataFrame
+    # Prepare PFFR predictions DataFrame
     pf_preds = pd.DataFrame({"y_true": y_test}, index=X_test.index)
     if pf_proba is not None:
         pf_preds["pf_proba"] = pf_proba.values if hasattr(pf_proba, 'values') else pf_proba
@@ -1673,16 +1673,16 @@ def run_shap_diagnostics(
         result["stage_shap"] = stage_shap_results
 
     # ========================================================================
-    # PF End-to-End SHAP (항상 실행)
+    # SHAP for the PFFR prediction function (항상 실행)
     # ========================================================================
-    logger.info("\n[SHAP] Computing PF End-to-End SHAP...")
+    logger.info("\n[SHAP] Computing SHAP for the PFFR prediction function...")
     result["pf_end_to_end"] = _compute_pf_end_to_end_shap(
         exp_dir, X_test, pf_preds, target_type,
         shap_dir, diagnostics_dir, max_samples, random_state
     )
 
     # ========================================================================
-    # PF Stage 3 SHAP (Hierarchical only, Stage 3 XGBoost combiner)
+    # PFFR Stage 3 SHAP (Hierarchical only, Stage 3 XGBoost combiner)
     # ========================================================================
     use_stage3 = (pf_stage3 == "auto" and stage3_model_exists) or (pf_stage3 is True)
 
@@ -1690,7 +1690,7 @@ def run_shap_diagnostics(
         if target_type != "hierarchical":
             result["pf_stage3"] = {"status": "skipped: not_supported_for_direct"}
         else:
-            logger.info("\n[SHAP] Computing PF Stage 3 SHAP (XGBoost combiner)...")
+            logger.info("\n[SHAP] Computing PFFR Stage 3 SHAP (XGBoost combiner)...")
             result["pf_stage3"] = _compute_pf_stage3_shap(
                 exp_dir, X_test, pf_preds, shap_dir, diagnostics_dir,
                 max_samples, random_state

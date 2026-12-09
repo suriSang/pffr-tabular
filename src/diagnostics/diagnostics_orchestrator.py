@@ -39,7 +39,7 @@ def run_all_diagnostics(
     y_dev: Optional[np.ndarray] = None,
 ) -> Dict[str, Any]:
     """
-    Run enabled public diagnostics and write diagnostics_summary.json.
+    Run the enabled experiment diagnostics and write diagnostics_summary.json locally.
     """
     logger = get_logger("DiagnosticsOrchestrator")
     exp_dir = Path(exp_dir)

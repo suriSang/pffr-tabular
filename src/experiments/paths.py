@@ -208,7 +208,7 @@ class ExperimentPaths:
             stage: 1, 2, or 3
                 - Stage 1: regression OOF (continuous values)
                 - Stage 2: classification OOF (S, W, I probabilities)
-                - Stage 3: PF classification OOF (threshold selection용)
+                - Stage 3: PFFR classification OOF (threshold selection용)
 
         Returns:
             stage{N}_oof_predictions.csv 경로

@@ -44,7 +44,7 @@ Examples:
         type=str,
         choices=["experiment", "diagnose"],
         default="experiment",
-        help="Execution mode: train/evaluate experiments or generate public diagnostics. (default: experiment)",
+        help="Train and evaluate experiments or generate local experiment diagnostics. (default: experiment)",
     )
 
     args = parser.parse_args()
